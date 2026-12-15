@@ -1,0 +1,13 @@
+{
+  "name": "folio-tests",
+  "private": true,
+  "type": "module",
+  "description": "Pruebas de Folio Translate AI 0.4.27-dev",
+  "scripts": {
+    "test": "node unit.test.mjs && node ui.test.mjs && node web.test.mjs"
+  },
+  "dependencies": {
+    "@sparticuz/chromium": "158.0.1",
+    "playwright-core": "1.66.0"
+  }
+}

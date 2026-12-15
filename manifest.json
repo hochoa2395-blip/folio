@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "Folio Translate AI",
+  "version": "0.4.27",
+  "description": "Traducción literaria con memoria, glosario y revisión editorial opcional.",
+  "minimum_chrome_version": "140",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "unlimitedStorage",
+    "offscreen"
+  ],
+  "host_permissions": [
+    "https://api.venice.ai/*"
+  ],
+  "background": {
+    "service_worker": "worker.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Folio Translate AI",
+    "default_popup": "popup.html"
+  },
+  "options_page": "options.html",
+  "icons": {
+    "16": "icons/16.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  }
+}

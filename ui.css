@@ -1,0 +1,364 @@
+:root {
+  color-scheme: light dark;
+  font:
+    14px/1.5 system-ui,
+    sans-serif;
+  --accent: #527bc0;
+  --border: light-dark(#d8dfe8, #3b4350);
+  --muted: light-dark(#506079, #aab6c9);
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  padding: 18px;
+  background: light-dark(#f6f8fb, #141922);
+  color: light-dark(#17253a, #e9eff9);
+}
+body.popup {
+  width: 350px;
+}
+main {
+  max-width: 760px;
+  margin: auto;
+}
+header {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 14px;
+}
+header img {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+}
+h1 {
+  font-size: 20px;
+  margin: 0;
+  letter-spacing: -0.4px;
+}
+p {
+  margin: 6px 0 12px;
+}
+small,
+.muted {
+  color: var(--muted);
+}
+section {
+  border: 1px solid var(--border);
+  padding: 14px;
+  border-radius: 12px;
+  margin: 12px 0;
+  background: light-dark(white, #1c2431);
+}
+label {
+  display: block;
+  font-weight: 600;
+  margin: 10px 0 4px;
+}
+input:not([type="checkbox"]),
+textarea,
+select {
+  width: 100%;
+  font: inherit;
+  padding: 9px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: light-dark(#fff, #121925);
+  color: inherit;
+}
+textarea {
+  min-height: 180px;
+  resize: vertical;
+}
+button {
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 9px 12px;
+  background: light-dark(white, #263144);
+  color: inherit;
+}
+button.primary {
+  background: #2858a3;
+  color: white;
+  border-color: #2858a3;
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.wide {
+  width: 100%;
+  margin-bottom: 8px;
+}
+.row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.row > * {
+  flex: 1;
+}
+.status {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--muted);
+  min-height: 22px;
+}
+.warning {
+  font-size: 12px;
+  color: var(--muted);
+}
+a {
+  color: var(--accent);
+}
+h2 {
+  font-size: 15px;
+  margin: 0 0 6px;
+}
+
+.tableWrap {
+  overflow-x: auto;
+  max-height: 420px;
+  margin: 10px 0;
+}
+.termsTable {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 530px;
+}
+.termsTable th,
+.termsTable td {
+  padding: 5px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+.termsTable input {
+  min-width: 110px;
+  padding: 6px;
+}
+.termsTable th {
+  position: sticky;
+  top: 0;
+  background: light-dark(#f6f8fb, #263144);
+}
+.memoryCard {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px;
+  margin: 8px 0;
+  overflow-wrap: anywhere;
+}
+.memoryCard h3 {
+  font-size: 14px;
+  margin: 0 0 4px;
+}
+.memoryCard p {
+  white-space: pre-wrap;
+  margin: 6px 0;
+}
+.sectionTitle {
+  margin-top: 18px;
+}
+details {
+  margin-top: 12px;
+}
+
+.termsTable {
+  min-width: 960px;
+}
+.termsTable td {
+  vertical-align: top;
+}
+.termsTable td small,
+.termsTable td strong {
+  display: block;
+  margin: 3px 0;
+  overflow-wrap: anywhere;
+}
+.termsTable td:nth-child(4) {
+  min-width: 155px;
+}
+.termsTable td:nth-child(5) {
+  min-width: 180px;
+}
+.termsTable td select {
+  margin-bottom: 5px;
+}
+.termsTable td label {
+  font-size: 12px;
+  margin: 3px 0;
+}
+.termsTable td details p {
+  font-size: 12px;
+  margin: 3px 0;
+}
+.tableWrap {
+  max-height: 560px;
+}
+
+.glossaryTabs button[aria-pressed="true"] {
+  background: #2858a3;
+  color: white;
+  border-color: #2858a3;
+}
+.aliasPair {
+  display: grid;
+  gap: 4px;
+  margin: 8px 0;
+}
+.termsTable td:last-child button {
+  margin: 4px 0;
+}
+.termsTable td:last-child {
+  min-width: 145px;
+}
+#bulkTools {
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin: 10px 0;
+}
+#bulkTools .row {
+  margin: 5px 0;
+}
+#ignoredTerms {
+  min-height: 80px;
+}
+.termsTable td input[type="checkbox"] {
+  min-width: 0;
+  width: auto;
+}
+#categoryCounts {
+  font-size: 12px;
+}
+body:not(.popup) main {
+  max-width: 1120px;
+}
+@media (max-width: 680px) {
+  .tableWrap {
+    max-height: none;
+    overflow: visible;
+  }
+  .termsTable {
+    display: block;
+    min-width: 0;
+  }
+  .termsTable thead {
+    display: none;
+  }
+  .termsTable tbody,
+  .termsTable tr,
+  .termsTable td {
+    display: block;
+    width: 100%;
+    min-width: 0 !important;
+  }
+  .termsTable tr {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin: 10px 0;
+    padding: 8px;
+  }
+  .termsTable td {
+    border: 0;
+  }
+  .termsTable td:nth-child(1)::before {
+    content: "Original";
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .termsTable td:nth-child(2)::before {
+    content: "Traducción";
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .termsTable td:nth-child(3)::before {
+    content: "Nota";
+    font-size: 12px;
+    color: var(--muted);
+  }
+}
+#lab {
+  border-top: 4px solid var(--accent);
+}
+#lab h2 {
+  margin: 4px 0 8px;
+}
+#labPlan,
+#labState,
+#labExamples p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+#labTable {
+  font-size: 12px;
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+}
+#labTable td,
+#labTable th {
+  padding: 6px;
+  text-align: left;
+}
+#labDetails {
+  margin: 12px 0;
+}
+#lab .row {
+  flex-wrap: wrap;
+}
+#lab .row > * {
+  min-width: 140px;
+  flex: 1;
+}
+#labStats,
+#labExamples p {
+  white-space: pre-wrap;
+}
+#labStats {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+#labPending,
+#labErrors {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-weight: 600;
+}
+#labPending:not([hidden]) {
+  padding: 10px;
+  border-inline-start: 4px solid var(--accent);
+}
+#lab [hidden] {
+  display: none !important;
+}
+.tabs {
+  display: flex;
+  gap: 4px;
+  margin: 14px 0 4px;
+  border-bottom: 1px solid var(--border);
+}
+.tabs [role="tab"] {
+  border: 1px solid transparent;
+  border-bottom: none;
+  border-radius: 10px 10px 0 0;
+  background: transparent;
+  padding: 8px 16px;
+  margin: 0 0 -1px;
+  color: var(--muted);
+  font-weight: 600;
+}
+.tabs [role="tab"][aria-selected="true"] {
+  border-color: var(--border);
+  background: light-dark(white, #1c2431);
+  color: inherit;
+}
+[role="tabpanel"][hidden] {
+  display: none;
+}

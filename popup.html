@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="stylesheet" href="ui.css" />
+    <title>Folio Translate AI</title>
+  </head>
+  <body class="popup">
+    <header>
+      <img src="icons/48.png" alt="" />
+      <div>
+        <h1>Folio Translate AI</h1>
+        <small><span id="version"></span> · Traducción literaria</small>
+      </div>
+    </header>
+    <section>
+      <h2>Lectura web</h2>
+      <p class="muted">
+        Prepara el capítulo actual. Confirma la traducción desde el panel de la página.
+      </p>
+      <button id="prepare" class="primary wide">Preparar traducción</button
+      ><button id="selection" class="wide">Traducir texto seleccionado</button
+      ><button id="options" class="wide">Configurar Venice AI</button>
+      <div id="status" class="status" role="status"></div>
+    </section>
+    <p class="warning">
+      Al preparar, se intenta recuperar la caché local sin coste. Consulta los límites antes de
+      autorizar traducción automática o revisión con IA.
+    </p>
+    <script type="module" src="popup.js"></script>
+    <script type="module" src="tools/eval/dev-link.js"></script>
+  </body>
+</html>

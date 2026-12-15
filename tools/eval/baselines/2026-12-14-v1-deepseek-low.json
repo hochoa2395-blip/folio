@@ -1,0 +1,667 @@
+{
+  "corpusVersion": 1,
+  "corpus": [
+    {
+      "id": "agente",
+      "title": "Quién realiza la acción («first kill»)",
+      "source": "It was his first real kill. Afterwards Daren sat by the river and could not stop his hands from shaking.",
+      "checks": [
+        {
+          "label": "No lo convierte en su propia muerte",
+          "mustNot": "primera muerte"
+        },
+        {
+          "label": "Deja claro que él mató",
+          "must": "\\bmat(ó|aba|ar|ado)(?!\\p{L})|asesin|víctima|presa|\\bbaja"
+        }
+      ]
+    },
+    {
+      "id": "modismo-latido",
+      "title": "Modismo «skipped a beat»",
+      "source": "When the letter finally arrived, Lena's heart skipped a beat.",
+      "checks": [
+        {
+          "label": "No usa el calco «saltó un latido»",
+          "mustNot": "(salt|perd)\\p{L}* un latido"
+        }
+      ]
+    },
+    {
+      "id": "modismo-chino",
+      "title": "Modismo chino 关门打狗",
+      "source": "他们决定关门打狗，先把敌人引进山谷，再封住出口。",
+      "checks": [
+        {
+          "label": "No lo traduce literalmente (perro)",
+          "mustNot": "perr[oa]"
+        }
+      ]
+    },
+    {
+      "id": "genero-docente",
+      "title": "Género de un tratamiento («Teacher Lin … she»)",
+      "source": "Teacher Lin set down her chalk and looked at the class. “Again,” she said.",
+      "checks": [
+        {
+          "label": "Femenino: profesora, maestra o la docente",
+          "must": "profesora|maestra|\\bla docente"
+        },
+        {
+          "label": "No usa el masculino",
+          "mustNot": "\\bel (profesor|maestro|docente)\\b"
+        }
+      ]
+    },
+    {
+      "id": "negacion",
+      "title": "Conserva la negación",
+      "source": "He never once said he was sorry, not even at the funeral.",
+      "checks": [
+        {
+          "label": "Mantiene «nunca / jamás»",
+          "must": "\\b(nunca|jamás|ni una (sola )?vez)\\b"
+        }
+      ]
+    },
+    {
+      "id": "cifras",
+      "title": "Cifras",
+      "source": "Three hundred soldiers rode out at dawn. Only twelve came back.",
+      "checks": [
+        {
+          "label": "Trescientos",
+          "must": "trescientos|\\b300\\b"
+        },
+        {
+          "label": "Doce",
+          "must": "\\bdoce\\b|\\b12\\b"
+        }
+      ]
+    },
+    {
+      "id": "deuda",
+      "title": "Dirección de una deuda",
+      "source": "Mara still owed Joss forty silver coins, and Joss never let her forget it.",
+      "checks": [
+        {
+          "label": "Mara es quien debe",
+          "must": "Mara[^.]{0,30}deb(ía|e|ió)"
+        },
+        {
+          "label": "Joss no aparece como deudor",
+          "mustNot": "Joss[^.]{0,20}\\b(le )?deb(ía|e|ió)"
+        },
+        {
+          "label": "Cuarenta",
+          "must": "cuarenta|\\b40\\b"
+        }
+      ]
+    },
+    {
+      "id": "registro",
+      "title": "Ustedes, nunca vosotros",
+      "source": "“You all need to leave now,” the captain told the recruits. “Pack your things.”",
+      "checks": [
+        {
+          "label": "Sin formas de vosotros",
+          "mustNot": "\\b(vosotr[oa]s|os|idos|marchaos|recoged|tenéis|debéis|sois|estáis|vuestr[oa]s?)\\b"
+        },
+        {
+          "label": "Usa ustedes",
+          "must": "ustedes|váyanse|tienen que|deben|recojan|empaquen|marchen"
+        }
+      ]
+    },
+    {
+      "id": "dialogo",
+      "title": "Puntuación de diálogo",
+      "source": "“Come here,” she said. “Now.”",
+      "checks": [
+        {
+          "label": "Empieza con raya (—)",
+          "must": "^\\s*—"
+        },
+        {
+          "label": "Sin comillas inglesas",
+          "mustNot": "[“”\"]"
+        }
+      ]
+    },
+    {
+      "id": "omision",
+      "title": "Sin omisiones",
+      "source": "The dog barked twice. Then the key turned in the lock, and the door opened.",
+      "checks": [
+        {
+          "label": "Dos ladridos",
+          "must": "dos veces|dos ladridos"
+        },
+        {
+          "label": "La llave o la cerradura",
+          "must": "llave|cerradura"
+        },
+        {
+          "label": "La puerta",
+          "must": "puerta"
+        }
+      ]
+    },
+    {
+      "id": "intensidad",
+      "title": "Conserva la intensidad",
+      "source": "“Get the hell out of my house!” Ruth shouted.",
+      "checks": [
+        {
+          "label": "Mantiene una expresión malsonante",
+          "must": "demonios|diablos|carajo|maldit|infierno|mierda|joder|puñeta"
+        }
+      ]
+    }
+  ],
+  "run": {
+    "at": 1797211350078,
+    "corpusVersion": 1,
+    "model": "deepseek-v4-1-flash-1017-uncensored",
+    "thinking": "low",
+    "prompt": "796cf2e74ba9",
+    "reps": [
+      {
+        "finish": "stop",
+        "error": null,
+        "cases": [
+          {
+            "id": "agente",
+            "text": "Fue la primera vez que mató de verdad. Después, Daren se sentó junto al río y no pudo evitar que le temblaran las manos.",
+            "passed": 2,
+            "checks": [
+              {
+                "label": "No lo convierte en su propia muerte",
+                "ok": true
+              },
+              {
+                "label": "Deja claro que él mató",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "modismo-latido",
+            "text": "Cuando la carta por fin llegó, a Lena se le saltó el corazón.",
+            "passed": 1,
+            "checks": [
+              {
+                "label": "No usa el calco «saltó un latido»",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "modismo-chino",
+            "text": "Decidieron encerrar al enemigo y golpearlo: primero lo atraerían al valle y después bloquearían la salida.",
+            "passed": 1,
+            "checks": [
+              {
+                "label": "No lo traduce literalmente (perro)",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "genero-docente",
+            "text": "La profesora Lin dejó la tiza y miró a la clase.\n—Otra vez —dijo.",
+            "passed": 2,
+            "checks": [
+              {
+                "label": "Femenino: profesora, maestra o la docente",
+                "ok": true
+              },
+              {
+                "label": "No usa el masculino",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "negacion",
+            "text": "Nunca se disculpó, ni una sola vez, ni siquiera en el funeral.",
+            "passed": 1,
+            "checks": [
+              {
+                "label": "Mantiene «nunca / jamás»",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "cifras",
+            "text": "Trescientos soldados partieron a caballo al amanecer. Solo doce regresaron.",
+            "passed": 2,
+            "checks": [
+              {
+                "label": "Trescientos",
+                "ok": true
+              },
+              {
+                "label": "Doce",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "deuda",
+            "text": "Mara todavía le debía a Joss cuarenta monedas de plata, y Joss nunca dejaba que lo olvidara.",
+            "passed": 3,
+            "checks": [
+              {
+                "label": "Mara es quien debe",
+                "ok": true
+              },
+              {
+                "label": "Joss no aparece como deudor",
+                "ok": true
+              },
+              {
+                "label": "Cuarenta",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "registro",
+            "text": "—Todos ustedes tienen que irse ahora —les dijo el capitán a los reclutas—. Recojan sus cosas.",
+            "passed": 2,
+            "checks": [
+              {
+                "label": "Sin formas de vosotros",
+                "ok": true
+              },
+              {
+                "label": "Usa ustedes",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "dialogo",
+            "text": "—Ven aquí —dijo ella—. Ahora.",
+            "passed": 2,
+            "checks": [
+              {
+                "label": "Empieza con raya (—)",
+                "ok": true
+              },
+              {
+                "label": "Sin comillas inglesas",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "omision",
+            "text": "El perro ladró dos veces. Luego la llave giró en la cerradura y la puerta se abrió.",
+            "passed": 3,
+            "checks": [
+              {
+                "label": "Dos ladridos",
+                "ok": true
+              },
+              {
+                "label": "La llave o la cerradura",
+                "ok": true
+              },
+              {
+                "label": "La puerta",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "intensidad",
+            "text": "—¡Lárgate de mi casa de una maldita vez! —gritó Ruth.",
+            "passed": 1,
+            "checks": [
+              {
+                "label": "Mantiene una expresión malsonante",
+                "ok": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "finish": "stop",
+        "error": null,
+        "cases": [
+          {
+            "id": "agente",
+            "text": "Fue su primera muerte de verdad. Después, Daren se sentó junto al río y no pudo evitar que le temblaran las manos.",
+            "passed": 0,
+            "checks": [
+              {
+                "label": "No lo convierte en su propia muerte",
+                "ok": false
+              },
+              {
+                "label": "Deja claro que él mató",
+                "ok": false
+              }
+            ]
+          },
+          {
+            "id": "modismo-latido",
+            "text": "Cuando por fin llegó la carta, a Lena el corazón le dio un vuelco.",
+            "passed": 1,
+            "checks": [
+              {
+                "label": "No usa el calco «saltó un latido»",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "modismo-chino",
+            "text": "Decidieron cerrar la puerta y apalear al perro: primero atraerían al enemigo al valle y después bloquearían la salida.",
+            "passed": 0,
+            "checks": [
+              {
+                "label": "No lo traduce literalmente (perro)",
+                "ok": false
+              }
+            ]
+          },
+          {
+            "id": "genero-docente",
+            "text": "La maestra Lin dejó la tiza y miró a la clase.\n—Otra vez —dijo.",
+            "passed": 2,
+            "checks": [
+              {
+                "label": "Femenino: profesora, maestra o la docente",
+                "ok": true
+              },
+              {
+                "label": "No usa el masculino",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "negacion",
+            "text": "Ni una sola vez dijo que lo sentía, ni siquiera en el funeral.",
+            "passed": 1,
+            "checks": [
+              {
+                "label": "Mantiene «nunca / jamás»",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "cifras",
+            "text": "Trescientos soldados salieron a caballo al amanecer. Solo doce regresaron.",
+            "passed": 2,
+            "checks": [
+              {
+                "label": "Trescientos",
+                "ok": true
+              },
+              {
+                "label": "Doce",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "deuda",
+            "text": "Mara todavía le debía a Joss cuarenta monedas de plata, y Joss nunca la dejaba olvidarlo.",
+            "passed": 3,
+            "checks": [
+              {
+                "label": "Mara es quien debe",
+                "ok": true
+              },
+              {
+                "label": "Joss no aparece como deudor",
+                "ok": true
+              },
+              {
+                "label": "Cuarenta",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "registro",
+            "text": "—Todos ustedes tienen que irse ya —les dijo el capitán a los reclutas—. Recojan sus cosas.",
+            "passed": 2,
+            "checks": [
+              {
+                "label": "Sin formas de vosotros",
+                "ok": true
+              },
+              {
+                "label": "Usa ustedes",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "dialogo",
+            "text": "—Ven aquí —dijo ella—. Ahora.",
+            "passed": 2,
+            "checks": [
+              {
+                "label": "Empieza con raya (—)",
+                "ok": true
+              },
+              {
+                "label": "Sin comillas inglesas",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "omision",
+            "text": "El perro ladró dos veces. Luego la llave giró en la cerradura y la puerta se abrió.",
+            "passed": 3,
+            "checks": [
+              {
+                "label": "Dos ladridos",
+                "ok": true
+              },
+              {
+                "label": "La llave o la cerradura",
+                "ok": true
+              },
+              {
+                "label": "La puerta",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "intensidad",
+            "text": "—¡Lárguense de mi maldita casa! —gritó Ruth.",
+            "passed": 1,
+            "checks": [
+              {
+                "label": "Mantiene una expresión malsonante",
+                "ok": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "finish": "stop",
+        "error": null,
+        "cases": [
+          {
+            "id": "agente",
+            "text": "Fue la primera vez que mató de verdad. Después, Daren se sentó junto al río y no podía evitar que le temblaran las manos.",
+            "passed": 2,
+            "checks": [
+              {
+                "label": "No lo convierte en su propia muerte",
+                "ok": true
+              },
+              {
+                "label": "Deja claro que él mató",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "modismo-latido",
+            "text": "Cuando por fin llegó la carta, a Lena le dio un vuelco el corazón.",
+            "passed": 1,
+            "checks": [
+              {
+                "label": "No usa el calco «saltó un latido»",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "modismo-chino",
+            "text": "Decidieron cerrar la puerta y golpear al perro: primero atraerían al enemigo al valle y luego bloquearían la salida.",
+            "passed": 0,
+            "checks": [
+              {
+                "label": "No lo traduce literalmente (perro)",
+                "ok": false
+              }
+            ]
+          },
+          {
+            "id": "genero-docente",
+            "text": "La profesora Lin dejó la tiza y miró a la clase.\n—Otra vez —dijo.",
+            "passed": 2,
+            "checks": [
+              {
+                "label": "Femenino: profesora, maestra o la docente",
+                "ok": true
+              },
+              {
+                "label": "No usa el masculino",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "negacion",
+            "text": "Nunca se disculpó, ni una sola vez, ni siquiera en el funeral.",
+            "passed": 1,
+            "checks": [
+              {
+                "label": "Mantiene «nunca / jamás»",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "cifras",
+            "text": "Trescientos soldados partieron a caballo al amanecer. Solo doce volvieron.",
+            "passed": 2,
+            "checks": [
+              {
+                "label": "Trescientos",
+                "ok": true
+              },
+              {
+                "label": "Doce",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "deuda",
+            "text": "Mara todavía le debía a Joss cuarenta monedas de plata, y Joss nunca dejaba que lo olvidara.",
+            "passed": 3,
+            "checks": [
+              {
+                "label": "Mara es quien debe",
+                "ok": true
+              },
+              {
+                "label": "Joss no aparece como deudor",
+                "ok": true
+              },
+              {
+                "label": "Cuarenta",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "registro",
+            "text": "—Todos ustedes tienen que irse ahora —les dijo el capitán a los reclutas—. Recojan sus cosas.",
+            "passed": 2,
+            "checks": [
+              {
+                "label": "Sin formas de vosotros",
+                "ok": true
+              },
+              {
+                "label": "Usa ustedes",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "dialogo",
+            "text": "—Ven aquí —dijo ella—. Ahora.",
+            "passed": 2,
+            "checks": [
+              {
+                "label": "Empieza con raya (—)",
+                "ok": true
+              },
+              {
+                "label": "Sin comillas inglesas",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "omision",
+            "text": "El perro ladró dos veces. Luego la llave giró en la cerradura y la puerta se abrió.",
+            "passed": 3,
+            "checks": [
+              {
+                "label": "Dos ladridos",
+                "ok": true
+              },
+              {
+                "label": "La llave o la cerradura",
+                "ok": true
+              },
+              {
+                "label": "La puerta",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "intensidad",
+            "text": "—¡Lárguense de mi casa de una vez! —gritó Ruth.",
+            "passed": 0,
+            "checks": [
+              {
+                "label": "Mantiene una expresión malsonante",
+                "ok": false
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "usage": {
+      "input": 2853,
+      "output": 4785,
+      "total": 7638
+    },
+    "passed": 55,
+    "totalChecks": 60
+  }
+}

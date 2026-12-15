@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; connect-src 'self' https://api.venice.ai; img-src 'self' data:; style-src 'self'; script-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="theme-color" content="#234778" />
+    <title>Folio · prueba</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="icons/icon-192.png" />
+    <link rel="stylesheet" href="app.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <img src="icons/icon-192.png" alt="" />
+        <div>
+          <h1>Folio · página de prueba</h1>
+          <p class="muted">Fase 0: comprueba que la app web puede funcionar en este teléfono.</p>
+        </div>
+      </header>
+
+      <section id="sharedBox" hidden>
+        <h2>Recibido desde «Compartir»</h2>
+        <dl id="shared"></dl>
+        <p id="sharedVerdict" class="verdict"></p>
+      </section>
+
+      <section>
+        <h2>1. Instalar</h2>
+        <p id="installState"></p>
+        <button id="install" hidden>Instalar Folio</button>
+        <p class="muted" id="installHelp">
+          Si no aparece el botón: menú ⋮ del navegador → «Instalar app» o «Agregar a la pantalla
+          principal».
+        </p>
+      </section>
+
+      <section>
+        <h2>2. Conexión con Venice</h2>
+        <label for="key">Clave API de Venice</label>
+        <input id="key" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Pega tu clave aquí" />
+        <p class="muted">La clave no se guarda: se olvida al cerrar esta página.</p>
+        <div class="row">
+          <button id="models">Comprobar conexión (gratis)</button>
+          <button id="translate" class="secondary">Traducir una frase</button>
+        </div>
+        <p class="muted">«Traducir una frase» hace una llamada real con el modelo de prueba; cuesta una fracción de centavo.</p>
+        <p id="veniceState" class="verdict" aria-live="polite"></p>
+      </section>
+
+      <section>
+        <h2>3. Compartir un capítulo</h2>
+        <ol>
+          <li>Con la app instalada, abre un capítulo en el navegador.</li>
+          <li>Menú ⋮ → «Compartir» → elige <b>Folio</b>.</li>
+          <li>Repite seleccionando antes todo el texto del capítulo y compartiendo la selección.</li>
+        </ol>
+        <p class="muted">Lo recibido aparece arriba de esta página.</p>
+      </section>
+
+      <section>
+        <h2>4. Este teléfono</h2>
+        <dl id="device"></dl>
+        <button id="persist" class="secondary">Pedir almacenamiento permanente</button>
+      </section>
+
+      <section>
+        <h2>Informe</h2>
+        <p class="muted">Copia el informe y pégalo en el chat. No incluye la clave.</p>
+        <button id="copy">Copiar informe</button>
+        <p id="copyState" class="muted" aria-live="polite"></p>
+      </section>
+    </main>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

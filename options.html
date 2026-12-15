@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="stylesheet" href="ui.css" />
+    <title>Configuración · Folio Translate AI</title>
+  </head>
+  <body>
+    <main>
+      <header>
+        <img src="icons/48.png" alt="" />
+        <div>
+          <h1>Configuración</h1>
+          <small>Folio Translate AI · <span id="version"></span></small>
+        </div>
+      </header>
+      <nav class="tabs" role="tablist" aria-label="Secciones de Configuración">
+        <button role="tab" id="navBasico" data-tab="basico" aria-controls="panelBasico">
+          Básico</button
+        ><button
+          role="tab"
+          id="navBiblioteca"
+          data-tab="biblioteca"
+          aria-controls="panelBiblioteca"
+        >
+          Biblioteca</button
+        ><button role="tab" id="navAvanzado" data-tab="avanzado" aria-controls="panelAvanzado">
+          Avanzado
+        </button>
+      </nav>
+      <div role="tabpanel" id="panelBasico" data-tab="basico" aria-labelledby="navBasico">
+        <section>
+          <h2>Proveedor · Venice AI</h2>
+          <label for="key">Clave API</label
+          ><input type="password" id="key" autocomplete="off" spellcheck="false" />
+          <p class="warning">
+            Guardada localmente en el navegador, no cifrada por Folio. Nunca se envía a las páginas
+            web. Se usa exclusivamente con api.venice.ai.
+          </p>
+          <label for="model">Identificador del modelo</label
+          ><input
+            id="model"
+            list="models"
+            placeholder="Selecciona o escribe el ID exacto"
+          /><datalist id="models"></datalist>
+          <div class="row" style="margin-top: 10px">
+            <button id="list">Consultar modelos / probar conexión</button
+            ><button id="remove">Quitar clave guardada</button>
+          </div>
+          <p class="warning">
+            Consultar modelos no genera texto. La prueba de abajo usa una frase de ejemplo y puede
+            consumir saldo.
+          </p>
+          <button id="testTranslation">Probar traducción con DeepSeek (+1 solicitud)</button>
+          <p
+            id="testReport"
+            role="status"
+            style="white-space: pre-wrap; overflow-wrap: anywhere"
+          ></p>
+        </section>
+        <section>
+          <h2>Calidad recomendada</h2>
+          <p class="muted">
+            Pulsa «Consultar modelos / probar conexión» arriba y después este botón. Usa
+            razonamiento bajo al traducir: en la evaluación de Folio dio la mejor calidad, con más
+            tokens por capítulo.
+          </p>
+          <button id="optimize">
+            Aplicar perfil recomendado (3500 caracteres, 2 simultáneas, recuperación y razonamiento
+            bajo si es compatible)
+          </button>
+        </section>
+        <section>
+          <h2>Perfil literario</h2>
+          <label for="prompt">Instrucciones de traducción</label
+          ><textarea id="prompt" maxlength="8000"></textarea>
+          <div class="row">
+            <button id="reset">Restaurar prompt original</button
+            ><button id="literary">Probar prompt literario V0.2</button>
+          </div>
+          <p class="warning">
+            Cambiar el prompt invalida las coincidencias de caché del perfil anterior. Se conservan
+            los datos guardados.
+          </p>
+        </section>
+      </div>
+      <div role="tabpanel" id="panelAvanzado" data-tab="avanzado" aria-labelledby="navAvanzado">
+        <section>
+          <h2>Rendimiento y control</h2>
+          <div class="row">
+            <div>
+              <label for="chunk">Caracteres por solicitud (800–6000)</label
+              ><input type="number" id="chunk" min="800" max="6000" step="100" />
+            </div>
+            <div>
+              <label for="limit">Máximo de solicitudes nuevas por tanda (1–50)</label
+              ><input type="number" id="limit" min="1" max="50" />
+            </div>
+          </div>
+          <label for="concurrency">Solicitudes simultáneas</label
+          ><select id="concurrency">
+            <option value="1">1 · Secuencial</option>
+            <option value="2">2 · Equilibrada</option>
+            <option value="3">3 · Experimental</option>
+          </select>
+          <p class="warning">
+            Los lotes paralelos usan contexto del original, no traducciones anteriores. Si Venice
+            limita las llamadas, usa 1.
+          </p>
+          <label for="translationTimeout"
+            >Tiempo máximo por solicitud de traducción (segundos)</label
+          ><input id="translationTimeout" type="number" min="30" max="240" /><label
+            for="memoryTimeout"
+            >Tiempo máximo de memoria (segundos)</label
+          ><input id="memoryTimeout" type="number" min="30" max="240" /><label for="memoryMaxTokens"
+            >Techo de generación de memoria (tokens)</label
+          ><input id="memoryMaxTokens" type="number" min="2048" max="16384" step="1024" /><label
+            ><input type="checkbox" id="stream" /> Usar streaming de Venice (experimental)</label
+          >
+          <p class="warning">
+            El transporte independiente funciona también sin streaming. Las respuestas se validan
+            antes de aplicar. Una interrupción de red no se reintenta automáticamente. Un límite de
+            salida mayor puede aumentar el coste.
+          </p>
+          <label for="thinking">Razonamiento del modelo</label
+          ><select id="thinking">
+            <option value="auto">Automático · comportamiento del modelo</option>
+            <option value="off">Solicitar desactivación · si es compatible</option>
+          </select>
+          <p class="warning" id="capInfo">Consulta modelos para ver sus niveles compatibles.</p>
+          <div class="row">
+            <button id="fast">Rápido · más barato</button><button id="balanced">Equilibrado</button
+            ><button id="editorial">Editorial</button
+            ><button id="hybrid">Híbrido · recomendado</button>
+          </div>
+          <p id="profileState" role="status" style="white-space: pre-line"></p>
+          <button id="saveHere" class="primary">Guardar configuración</button
+          ><label
+            ><input type="checkbox" id="recover" /> Recuperar automáticamente fragmentos
+            incompletos</label
+          >
+          <p class="warning">
+            Opcional. Divide un lote fallido hasta dos niveles; cada solicitud cuenta dentro del
+            límite de la tanda. No reintenta errores de red, saldo o acceso.
+          </p>
+          <label
+            ><input type="checkbox" id="partial" /> Conservar bloques válidos de respuestas JSON
+            parciales (experimental)</label
+          ><label
+            ><input type="checkbox" id="autoMinimize" /> Minimizar al completar un capítulo</label
+          >
+          <div class="row">
+            <div>
+              <label for="inputRate">USD / millón de tokens de entrada (opcional)</label
+              ><input type="number" id="inputRate" min="0" step="any" />
+            </div>
+            <div>
+              <label for="outputRate">USD / millón de tokens de salida (opcional)</label
+              ><input type="number" id="outputRate" min="0" step="any" />
+            </div>
+          </div>
+          <p class="warning">
+            Introduce las tarifas de tu modelo. La estimación no incluye cargos no reflejados en
+            esos tokens.
+          </p>
+          <label><input type="checkbox" id="cache" /> Guardar traducciones en caché local</label>
+          <p class="warning">
+            El límite controla llamadas, no dólares. Las traducciones pueden generar cargos; los
+            intentos fallidos o cancelados también. La recuperación opcional puede consumir las
+            llamadas restantes.
+          </p>
+          <div class="row">
+            <button id="stats">Consultar caché</button
+            ><button id="clear">Borrar traducciones guardadas</button>
+          </div>
+          <p id="storageInfo" class="muted">
+            La biblioteca, los ajustes y las versiones de edición se guardan en este navegador, sin
+            límite fijo de espacio. Haz copias completas desde la pestaña Biblioteca.
+          </p>
+          <div class="row">
+            <button id="storageCheck">Consultar espacio</button
+            ><button id="editVersionsClear">Borrar versiones de edición</button>
+          </div>
+        </section>
+        <section>
+          <h2>Lectura continua</h2>
+          <label for="navigation">Al pasar al siguiente capítulo</label
+          ><select id="navigation">
+            <option value="manual">Manual</option>
+            <option value="prepare">Semiautomática · detectar y preparar sin coste</option>
+            <option value="auto">Automática · requiere autorización en el panel</option>
+          </select>
+          <p class="warning">
+            La detección en la misma página conserva el panel. El modo automático permite autorizar
+            hasta 3 capítulos siguientes en la pestaña, con los límites de traducción y memoria
+            configurados. Al recargar por completo se pierde la autorización de pago; se intenta
+            preparar el capítulo sin coste.
+          </p>
+        </section>
+      </div>
+      <div
+        role="tabpanel"
+        id="panelBiblioteca"
+        data-tab="biblioteca"
+        aria-labelledby="navBiblioteca"
+      >
+        <section>
+          <h2>Memoria literaria y biblioteca</h2>
+          <label
+            ><input type="checkbox" id="memory" /> Habilitar biblioteca, glosario contextual y
+            memoria por novela</label
+          ><label
+            ><input type="checkbox" id="autoMemory" /> Generar memoria automáticamente al completar
+            un capítulo (máximo 1 llamada adicional por capítulo)</label
+          ><label for="memoryThinking">Razonamiento de la extracción de memoria</label
+          ><select id="memoryThinking"></select>
+          <p class="warning">
+            Desactivada por defecto. Envía original y traducción a Venice únicamente si lo autorizas
+            manualmente o activas la generación automática. Máximo 60.000 caracteres combinados (unas 4.500 palabras de original con su traducción). Una
+            llamada adicional puede generar cargos; los fallos solo se reintentan manualmente con
+            confirmación. Las rutas de novela no reconocidas y las selecciones no generan memoria.
+            No es una auditoría bilingüe.
+          </p>
+          <div class="row">
+            <button id="libraryRefresh">Actualizar biblioteca</button
+            ><button id="libraryExport">Exportar memoria JSON (sin clave API)</button
+            ><button id="backupExport">Exportar copia completa</button>
+          </div>
+          <p class="muted">
+            La copia completa incluye memoria, traducciones guardadas en caché, versiones de
+            edición y anotaciones. No incluye la clave API ni los ajustes.
+          </p>
+          <label for="libraryImport"
+            >Importar copia JSON (memoria o completa; se fusiona sin sobrescribir lo que ya
+            tienes)</label
+          ><input type="file" accept="application/json,.json" id="libraryImport" /><label
+            for="novel"
+            >Novela</label
+          ><select id="novel"></select
+          ><label for="novelPrompt">Prompt propio (vacío = global)</label
+          ><textarea id="novelPrompt" maxlength="3000"></textarea>
+          <p id="libraryState" role="status" class="muted"></p>
+          <h2>Glosario profesional</h2>
+          <div class="row glossaryTabs" role="group" aria-label="Tipo de entrada">
+            <button id="tabAll" aria-pressed="true">Todos</button
+            ><button id="tabCharacters" aria-pressed="false">Personajes</button
+            ><button id="tabTerms" aria-pressed="false">Términos</button>
+          </div>
+          <p id="nameHints" class="warning" hidden></p>
+          <p id="categoryCounts" class="muted"></p>
+          <label for="termSearch">Buscar términos</label
+          ><input id="termSearch" placeholder="Original, traducción, nota, género o capítulo" />
+          <div class="row">
+            <div>
+              <label for="termCategory">Categoría</label
+              ><select id="termCategory">
+                <option value="">Todas</option>
+                <option value="character">Personaje</option>
+                <option value="place">Lugar</option>
+                <option value="group">Grupo</option>
+                <option value="object">Objeto</option>
+                <option value="ability">Habilidad</option>
+                <option value="title">Tratamiento / título</option>
+                <option value="organization">Organización</option>
+                <option value="species">Especie / raza</option>
+                <option value="technology">Tecnología</option>
+                <option value="treatment">Tratamiento</option>
+                <option value="cultivation">Nivel de cultivo</option>
+                <option value="other">Otro</option>
+                <option value="unknown">Sin clasificar</option>
+              </select>
+            </div>
+            <div>
+              <label for="termChapter">Capítulo</label
+              ><select id="termChapter">
+                <option value="">Todos los capítulos</option>
+              </select>
+            </div>
+          </div>
+          <div id="genderFilter">
+            <label for="termGender">Género narrativo</label
+            ><select id="termGender">
+              <option value="">Todos</option>
+              <option value="male">Masculino</option>
+              <option value="female">Femenino</option>
+              <option value="nonbinary">No binario</option>
+              <option value="variable">Variable</option>
+              <option value="other">Otro</option>
+              <option value="unknown">Desconocido</option>
+            </select>
+          </div>
+          <label
+            ><input type="checkbox" id="termNew" /> Solo términos nuevos detectados en el capítulo
+            seleccionado</label
+          >
+          <div class="row">
+            <div>
+              <label for="termSort">Orden</label
+              ><select id="termSort">
+                <option value="original">Orden guardado</option>
+                <option value="recent">Capítulo más reciente</option>
+                <option value="old">Primera detección</option>
+                <option value="alpha">Alfabético</option>
+                <option value="frequency">Más apariciones</option>
+              </select>
+            </div>
+            <div>
+              <label><input type="checkbox" id="termConflicts" /> Solo conflictos</label
+              ><label><input type="checkbox" id="termSelect" /> Selección múltiple</label>
+            </div>
+          </div>
+          <p class="muted" id="termCount"></p>
+          <div id="bulkTools" hidden>
+            <p id="selectionCount"></p>
+            <div class="row">
+              <button id="selectVisible">Seleccionar visibles</button
+              ><button id="clearSelection">Limpiar selección</button
+              ><button id="bulkLock">Proteger traducciones</button
+              ><button id="bulkUnlock">Quitar protección</button>
+            </div>
+            <div class="row">
+              <select id="bulkCategory" aria-label="Nueva categoría"></select
+              ><button id="bulkCategorize">Cambiar categoría</button>
+            </div>
+            <div class="row">
+              <button id="bulkMerge">Fusionar seleccionados</button
+              ><button id="bulkDelete">Eliminar seleccionados</button
+              ><button id="bulkIgnore">Eliminar e ignorar</button>
+            </div>
+            <p class="warning">
+              Las fusiones son manuales. Elige una identidad principal; las demás se conservan como
+              alias.
+            </p>
+          </div>
+          <p class="warning">
+            Las apariciones son coincidencias literales del original cuando se guarda la memoria.
+            Los registros anteriores conservan su traducción sin inventar el capítulo ni el género.
+            El género manual prevalece sobre la IA.
+          </p>
+          <div class="tableWrap">
+            <table class="termsTable">
+              <thead>
+                <tr>
+                  <th>Original</th>
+                  <th>Traducción</th>
+                  <th>Nota</th>
+                  <th>Categoría y género</th>
+                  <th>Historial</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="termRows"></tbody>
+            </table>
+          </div>
+          <button id="termAdd">Añadir entrada</button>
+          <details>
+            <summary>Lista de términos ignorados</summary>
+            <label for="ignoredTerms">Un original por línea (máximo 1.000)</label
+            ><textarea
+              id="ignoredTerms"
+              rows="3"
+              placeholder="Términos que no deben volver a añadirse"
+            ></textarea>
+            <p class="warning">
+              Solo impide incorporar candidatos exactos en futuras memorias. No elimina entradas
+              existentes ni modifica traducciones almacenadas.
+            </p>
+          </details>
+          <h2 class="sectionTitle">Resúmenes y continuidad</h2>
+          <div id="chapterCards"></div>
+          <details>
+            <summary>Datos técnicos JSON</summary>
+            <label for="terms">Glosario editable JSON</label
+            ><textarea id="terms" rows="8"></textarea
+            ><label for="chapterList">Memoria por capítulos (consulta)</label
+            ><textarea id="chapterList" readonly rows="8"></textarea>
+          </details>
+          <div class="row">
+            <button id="librarySave">Guardar glosario y prompt</button
+            ><button id="libraryDelete">Eliminar memoria de esta novela</button>
+          </div>
+        </section>
+        <section>
+          <h2>Errores anotados</h2>
+          <p class="muted">
+            Los errores que anotas desde el panel de lectura con «Anotar error». Descárgalos y
+            envíalos para mejorar las traducciones.
+          </p>
+          <p id="reportsInfo" role="status"></p>
+          <div class="row">
+            <button id="reportsDownload">Descargar anotaciones</button
+            ><button id="reportsClear">Borrar anotaciones</button>
+          </div>
+        </section>
+        <section>
+          <h2>Diario de traducción</h2>
+          <p class="muted">
+            Por cada tanda guarda el coste, los errores, los avisos, las comprobaciones gratuitas y
+            algunos fragmentos (los que tienen aviso y 3 al azar), junto con tus anotaciones.
+            Descárgalo al final del día y envíalo para revisar la calidad. Se guarda solo en este
+            navegador durante 7 días y nunca incluye la clave API.
+          </p>
+          <label><input type="checkbox" id="journal" /> Registrar diario de traducción</label>
+          <p id="journalInfo" role="status"></p>
+          <div class="row">
+            <button id="journalToday">Descargar diario de hoy</button
+            ><button id="journalWeek">Descargar últimos 7 días</button
+            ><button id="journalClear">Borrar diario</button>
+          </div>
+        </section>
+      </div>
+      <button class="primary" id="save">Guardar configuración</button>
+      <p class="status" id="status" role="status"></p>
+    </main>
+    <script type="module" src="options.js"></script>
+  </body>
+</html>

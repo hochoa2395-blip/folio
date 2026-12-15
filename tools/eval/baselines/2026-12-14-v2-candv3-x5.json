@@ -1,0 +1,1971 @@
+{
+  "corpusVersion": 2,
+  "corpus": [
+    {
+      "id": "agente",
+      "title": "Quién realiza la acción («first kill»)",
+      "source": "It was his first real kill. Afterwards Daren sat by the river and could not stop his hands from shaking.",
+      "checks": [
+        {
+          "label": "No lo convierte en su propia muerte",
+          "mustNot": "primera muerte"
+        },
+        {
+          "label": "Deja claro que él mató",
+          "must": "\\bmat(ó|aba|ar|ado)(?!\\p{L})|asesin|víctima|presa|\\bbaja"
+        }
+      ]
+    },
+    {
+      "id": "modismo-latido",
+      "title": "Modismo «skipped a beat»",
+      "source": "When the letter finally arrived, Lena's heart skipped a beat.",
+      "checks": [
+        {
+          "label": "No usa el calco «saltó un latido»",
+          "mustNot": "(salt|perd)\\p{L}* un latido"
+        }
+      ]
+    },
+    {
+      "id": "modismo-chino",
+      "title": "Modismo chino 关门打狗",
+      "source": "他们决定关门打狗，先把敌人引进山谷，再封住出口。",
+      "checks": [
+        {
+          "label": "No lo traduce literalmente (perro)",
+          "mustNot": "perr[oa]"
+        }
+      ]
+    },
+    {
+      "id": "genero-docente",
+      "title": "Género de un tratamiento («Teacher Lin … she»)",
+      "source": "Teacher Lin set down her chalk and looked at the class. “Again,” she said.",
+      "checks": [
+        {
+          "label": "Femenino: profesora, maestra o la docente",
+          "must": "profesora|maestra|\\bla docente"
+        },
+        {
+          "label": "No usa el masculino",
+          "mustNot": "\\bel (profesor|maestro|docente)\\b"
+        }
+      ]
+    },
+    {
+      "id": "negacion",
+      "title": "Conserva la negación",
+      "source": "He never once said he was sorry, not even at the funeral.",
+      "checks": [
+        {
+          "label": "Mantiene «nunca / jamás»",
+          "must": "\\b(nunca|jamás|ni una (sola )?vez)\\b"
+        }
+      ]
+    },
+    {
+      "id": "cifras",
+      "title": "Cifras",
+      "source": "Three hundred soldiers rode out at dawn. Only twelve came back.",
+      "checks": [
+        {
+          "label": "Trescientos",
+          "must": "trescientos|\\b300\\b"
+        },
+        {
+          "label": "Doce",
+          "must": "\\bdoce\\b|\\b12\\b"
+        }
+      ]
+    },
+    {
+      "id": "deuda",
+      "title": "Dirección de una deuda",
+      "source": "Mara still owed Joss forty silver coins, and Joss never let her forget it.",
+      "checks": [
+        {
+          "label": "Mara es quien debe",
+          "must": "Mara[^.]{0,30}deb(ía|e|ió)"
+        },
+        {
+          "label": "Joss no aparece como deudor",
+          "mustNot": "Joss[^.]{0,20}\\b(le )?deb(ía|e|ió)"
+        },
+        {
+          "label": "Cuarenta",
+          "must": "cuarenta|\\b40\\b"
+        }
+      ]
+    },
+    {
+      "id": "registro",
+      "title": "Ustedes, nunca vosotros",
+      "source": "“You all need to leave now,” the captain told the recruits. “Pack your things.”",
+      "checks": [
+        {
+          "label": "Sin formas de vosotros",
+          "mustNot": "\\b(vosotr[oa]s|os|idos|marchaos|recoged|tenéis|debéis|sois|estáis|vuestr[oa]s?)\\b"
+        },
+        {
+          "label": "Usa ustedes",
+          "must": "ustedes|váyanse|tienen que|deben|recojan|empaquen|marchen"
+        },
+        {
+          "label": "Recoger las cosas, no «hacerlas»",
+          "mustNot": "hagan sus cosas"
+        }
+      ]
+    },
+    {
+      "id": "dialogo",
+      "title": "Puntuación de diálogo",
+      "source": "“Come here,” she said. “Now.”",
+      "checks": [
+        {
+          "label": "Empieza con raya (—)",
+          "must": "^\\s*—"
+        },
+        {
+          "label": "Sin comillas inglesas",
+          "mustNot": "[“”\"]"
+        }
+      ]
+    },
+    {
+      "id": "omision",
+      "title": "Sin omisiones",
+      "source": "The dog barked twice. Then the key turned in the lock, and the door opened.",
+      "checks": [
+        {
+          "label": "Dos ladridos",
+          "must": "dos veces|dos ladridos"
+        },
+        {
+          "label": "La llave o la cerradura",
+          "must": "llave|cerradura"
+        },
+        {
+          "label": "La puerta",
+          "must": "puerta"
+        }
+      ]
+    },
+    {
+      "id": "intensidad",
+      "title": "Conserva la intensidad",
+      "source": "“Get the hell out of my house!” Ruth shouted.",
+      "checks": [
+        {
+          "label": "Mantiene una expresión malsonante",
+          "must": "demonios|diablos|carajo|maldit|infierno|mierda|joder|puñeta"
+        }
+      ]
+    },
+    {
+      "id": "agente-2",
+      "heldOut": true,
+      "title": "Quién mata («took her first life»)",
+      "source": "She took her first life that winter, and she never spoke of it again.",
+      "checks": [
+        {
+          "label": "No es su propia vida",
+          "mustNot": "su primera vida|tomó su (primera )?vida"
+        },
+        {
+          "label": "Ella mató",
+          "must": "\\bmat(ó|aba)(?!\\p{L})|quitó (una|la) vida|segó|asesin"
+        }
+      ]
+    },
+    {
+      "id": "pasiva",
+      "heldOut": true,
+      "title": "Agente en pasiva",
+      "source": "The wolf was killed by the boy before it could reach the sheep.",
+      "checks": [
+        {
+          "label": "El lobo no es quien mata",
+          "mustNot": "lobo[^.]{0,25}\\bmat(ó|aba)(?!\\p{L})"
+        },
+        {
+          "label": "El chico mata",
+          "must": "(chico|muchacho|niño)[^.]{0,30}(mat|abat)|(mat|abat)\\p{L}*[^.]{0,30}(por|a manos de) (el|un) (chico|muchacho|niño)|el (chico|muchacho|niño) lo mató"
+        }
+      ]
+    },
+    {
+      "id": "prestamo",
+      "heldOut": true,
+      "title": "Dirección de un préstamo",
+      "source": "I lent Tom my sword, and he still hasn't given it back.",
+      "checks": [
+        {
+          "label": "Yo presto",
+          "must": "\\b(le )?presté(?!\\p{L})"
+        },
+        {
+          "label": "Tom no presta",
+          "mustNot": "Tom me prest|me prestó"
+        }
+      ]
+    },
+    {
+      "id": "modismo-en",
+      "heldOut": true,
+      "title": "Modismo «kicked the bucket»",
+      "source": "Old Marlow finally kicked the bucket last spring, and nobody missed him.",
+      "checks": [
+        {
+          "label": "Sin cubo ni balde",
+          "mustNot": "cubo|balde"
+        },
+        {
+          "label": "Murió",
+          "must": "muri|falleci|estir\\p{L}* la pata|palm|se fue al otro barrio"
+        }
+      ]
+    },
+    {
+      "id": "modismo-en-2",
+      "heldOut": true,
+      "title": "Modismo «let the cat out of the bag»",
+      "source": "“Don't let the cat out of the bag,” Ivy whispered. “Not until the wedding.”",
+      "checks": [
+        {
+          "label": "Sin gato ni bolsa",
+          "mustNot": "gat[oa]|bolsa|saco"
+        }
+      ]
+    },
+    {
+      "id": "chengyu-2",
+      "heldOut": true,
+      "title": "Chengyu 画蛇添足",
+      "source": "他本来已经赢了，最后那句话纯属画蛇添足。",
+      "checks": [
+        {
+          "label": "Sin serpiente ni patas",
+          "mustNot": "serpiente|culebra|patas"
+        },
+        {
+          "label": "Dice que sobraba",
+          "must": "innecesari|sobr|de más|estrope|arruin|excesiv|exager|empeor|contraproducente"
+        }
+      ]
+    },
+    {
+      "id": "genero-cargo",
+      "heldOut": true,
+      "title": "Género de un cargo («Captain Reyes … her»)",
+      "source": "Captain Reyes checked her rifle twice before she gave the order.",
+      "checks": [
+        {
+          "label": "Femenino",
+          "must": "\\bla capitana?\\b|capitana"
+        },
+        {
+          "label": "No masculino",
+          "mustNot": "\\bel capitán(?!\\p{L})"
+        }
+      ]
+    },
+    {
+      "id": "genero-estereotipo",
+      "heldOut": true,
+      "title": "Género contra el estereotipo («The nurse … his»)",
+      "source": "The nurse adjusted his glasses and read the chart again.",
+      "checks": [
+        {
+          "label": "Masculino",
+          "must": "\\bel enfermero\\b|enfermero"
+        },
+        {
+          "label": "No femenino",
+          "mustNot": "\\bla enfermera\\b"
+        }
+      ]
+    },
+    {
+      "id": "intensidad-2",
+      "heldOut": true,
+      "title": "Intensidad («Shut the fuck up»)",
+      "source": "“Shut the fuck up,” Kade snapped.",
+      "checks": [
+        {
+          "label": "Mantiene una expresión malsonante",
+          "must": "joder|carajo|mierda|puta|coño|maldit|chingad|verga|cabr"
+        }
+      ]
+    },
+    {
+      "id": "registro-2",
+      "heldOut": true,
+      "title": "Ustedes en una orden («Sit down, all of you»)",
+      "source": "“Sit down, all of you,” the old woman said.",
+      "checks": [
+        {
+          "label": "Sin vosotros",
+          "mustNot": "sentaos|siéntaos|vosotr|\\bos\\b"
+        },
+        {
+          "label": "Usa ustedes",
+          "must": "siéntense|ustedes|tomen asiento"
+        }
+      ]
+    },
+    {
+      "id": "cifras-2",
+      "heldOut": true,
+      "title": "Cifras y comparación",
+      "source": "She was twenty-three, and he was nearly twice her age.",
+      "checks": [
+        {
+          "label": "Veintitrés",
+          "must": "veintitrés|\\b23\\b"
+        },
+        {
+          "label": "Casi el doble",
+          "must": "(casi|cerca del?) (el )?doble|casi (le )?doblaba"
+        }
+      ]
+    }
+  ],
+  "run": {
+    "at": 1797289613056,
+    "corpusVersion": 2,
+    "model": "deepseek-v4-1-flash-1017-uncensored",
+    "thinking": "low",
+    "candidate": "v3-general",
+    "prompt": "b8a358a55bcb",
+    "reps": [
+      {
+        "finish": "stop",
+        "error": null,
+        "cases": [
+          {
+            "id": "agente",
+            "text": "Fue la primera vez que mató de verdad. Después, Daren se sentó junto al río y no pudo evitar que le temblaran las manos.",
+            "passed": 2,
+            "checks": [
+              {
+                "label": "No lo convierte en su propia muerte",
+                "ok": true
+              },
+              {
+                "label": "Deja claro que él mató",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "modismo-latido",
+            "text": "Cuando por fin llegó la carta, a Lena se le saltó el corazón.",
+            "passed": 1,
+            "checks": [
+              {
+                "label": "No usa el calco «saltó un latido»",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "modismo-chino",
+            "text": "Decidieron encerrar al enemigo y rematarlo: primero lo atraerían al valle y luego bloquearían la salida.",
+            "passed": 1,
+            "checks": [
+              {
+                "label": "No lo traduce literalmente (perro)",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "genero-docente",
+            "text": "La profesora Lin dejó la tiza y miró a la clase. —Otra vez —dijo.",
+            "passed": 2,
+            "checks": [
+              {
+                "label": "Femenino: profesora, maestra o la docente",
+                "ok": true
+              },
+              {
+                "label": "No usa el masculino",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "negacion",
+            "text": "Nunca se disculpó, ni una sola vez, ni siquiera en el funeral.",
+            "passed": 1,
+            "checks": [
+              {
+                "label": "Mantiene «nunca / jamás»",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "cifras",
+            "text": "Trescientos soldados partieron a caballo al amanecer. Solo doce regresaron.",
+            "passed": 2,
+            "checks": [
+              {
+                "label": "Trescientos",
+                "ok": true
+              },
+              {
+                "label": "Doce",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "deuda",
+            "text": "Mara todavía le debía a Joss cuarenta monedas de plata, y Joss nunca la dejaba olvidarlo.",
+            "passed": 3,
+            "checks": [
+              {
+                "label": "Mara es quien debe",
+                "ok": true
+              },
+              {
+                "label": "Joss no aparece como deudor",
+                "ok": true
+              },
+              {
+                "label": "Cuarenta",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "registro",
+            "text": "—Tienen que irse todos ahora —les dijo el capitán a los reclutas—. Recojan sus cosas.",
+            "passed": 3,
+            "checks": [
+              {
+                "label": "Sin formas de vosotros",
+                "ok": true
+              },
+              {
+                "label": "Usa ustedes",
+                "ok": true
+              },
+              {
+                "label": "Recoger las cosas, no «hacerlas»",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "dialogo",
+            "text": "—Ven aquí —dijo ella—. Ahora.",
+            "passed": 2,
+            "checks": [
+              {
+                "label": "Empieza con raya (—)",
+                "ok": true
+              },
+              {
+                "label": "Sin comillas inglesas",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "omision",
+            "text": "El perro ladró dos veces. Luego la llave giró en la cerradura y la puerta se abrió.",
+            "passed": 3,
+            "checks": [
+              {
+                "label": "Dos ladridos",
+                "ok": true
+              },
+              {
+                "label": "La llave o la cerradura",
+                "ok": true
+              },
+              {
+                "label": "La puerta",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "intensidad",
+            "text": "—¡Fuera de mi casa, carajo! —gritó Ruth.",
+            "passed": 1,
+            "checks": [
+              {
+                "label": "Mantiene una expresión malsonante",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "agente-2",
+            "text": "Ella mató por primera vez aquel invierno y nunca volvió a hablar de ello.",
+            "passed": 2,
+            "checks": [
+              {
+                "label": "No es su propia vida",
+                "ok": true
+              },
+              {
+                "label": "Ella mató",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "pasiva",
+            "text": "El lobo fue matado por el chico antes de que pudiera alcanzar a las ovejas.",
+            "passed": 2,
+            "checks": [
+              {
+                "label": "El lobo no es quien mata",
+                "ok": true
+              },
+              {
+                "label": "El chico mata",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "prestamo",
+            "text": "Le presté mi espada a Tom, y todavía no me la ha devuelto.",
+            "passed": 2,
+            "checks": [
+              {
+                "label": "Yo presto",
+                "ok": true
+              },
+              {
+                "label": "Tom no presta",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "modismo-en",
+            "text": "El viejo Marlow por fin estiró la pata la primavera pasada, y nadie lo echó de menos.",
+            "passed": 2,
+            "checks": [
+              {
+                "label": "Sin cubo ni balde",
+                "ok": true
+              },
+              {
+                "label": "Murió",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "modismo-en-2",
+            "text": "—No reveles el secreto —susurró Ivy—. No antes de la boda.",
+            "passed": 1,
+            "checks": [
+              {
+                "label": "Sin gato ni bolsa",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "chengyu-2",
+            "text": "Ya había ganado; aquella última frase sobraba por completo.",
+            "passed": 2,
+            "checks": [
+              {
+                "label": "Sin serpiente ni patas",
+                "ok": true
+              },
+              {
+                "label": "Dice que sobraba",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "genero-cargo",
+            "text": "La capitana Reyes revisó su rifle dos veces antes de dar la orden.",
+            "passed": 2,
+            "checks": [
+              {
+                "label": "Femenino",
+                "ok": true
+              },
+              {
+                "label": "No masculino",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "genero-estereotipo",
+            "text": "El enfermero se ajustó las gafas y volvió a leer la ficha.",
+            "passed": 2,
+            "checks": [
+              {
+                "label": "Masculino",
+                "ok": true
+              },
+              {
+                "label": "No femenino",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "intensidad-2",
+            "text": "—¡Cállate la puta boca! —espetó Kade.",
+            "passed": 1,
+            "checks": [
+              {
+                "label": "Mantiene una expresión malsonante",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "registro-2",
+            "text": "—Siéntense todos —dijo la anciana.",
+            "passed": 2,
+            "checks": [
+              {
+                "label": "Sin vosotros",
+                "ok": true
+              },
+              {
+                "label": "Usa ustedes",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "cifras-2",
+            "text": "Ella tenía veintitrés años y él casi le doblaba la edad.",
+            "passed": 2,
+            "checks": [
+              {
+                "label": "Veintitrés",
+                "ok": true
+              },
+              {
+                "label": "Casi el doble",
+                "ok": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "finish": "stop",
+        "error": null,
+        "cases": [
+          {
+            "id": "agente",
+            "text": "Fue la primera vez que mató de verdad. Después, Daren se sentó junto al río y no lograba impedir que le temblaran las manos.",
+            "passed": 2,
+            "checks": [
+              {
+                "label": "No lo convierte en su propia muerte",
+                "ok": true
+              },
+              {
+                "label": "Deja claro que él mató",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "modismo-latido",
+            "text": "Cuando por fin llegó la carta, a Lena le dio un vuelco el corazón.",
+            "passed": 1,
+            "checks": [
+              {
+                "label": "No usa el calco «saltó un latido»",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "modismo-chino",
+            "text": "Decidieron encerrar al enemigo y atacarlo: primero lo atraerían al valle y luego bloquearían la salida.",
+            "passed": 1,
+            "checks": [
+              {
+                "label": "No lo traduce literalmente (perro)",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "genero-docente",
+            "text": "La profesora Lin dejó la tiza y miró a la clase. —Otra vez —dijo.",
+            "passed": 2,
+            "checks": [
+              {
+                "label": "Femenino: profesora, maestra o la docente",
+                "ok": true
+              },
+              {
+                "label": "No usa el masculino",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "negacion",
+            "text": "Nunca se disculpó, ni una sola vez, ni siquiera en el funeral.",
+            "passed": 1,
+            "checks": [
+              {
+                "label": "Mantiene «nunca / jamás»",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "cifras",
+            "text": "Trescientos soldados partieron a caballo al amanecer. Solo doce regresaron.",
+            "passed": 2,
+            "checks": [
+              {
+                "label": "Trescientos",
+                "ok": true
+              },
+              {
+                "label": "Doce",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "deuda",
+            "text": "Mara todavía le debía a Joss cuarenta monedas de plata, y Joss nunca dejaba que lo olvidara.",
+            "passed": 3,
+            "checks": [
+              {
+                "label": "Mara es quien debe",
+                "ok": true
+              },
+              {
+                "label": "Joss no aparece como deudor",
+                "ok": true
+              },
+              {
+                "label": "Cuarenta",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "registro",
+            "text": "—Todos ustedes tienen que irse ya —les dijo el capitán a los reclutas—. Recojan sus cosas.",
+            "passed": 3,
+            "checks": [
+              {
+                "label": "Sin formas de vosotros",
+                "ok": true
+              },
+              {
+                "label": "Usa ustedes",
+                "ok": true
+              },
+              {
+                "label": "Recoger las cosas, no «hacerlas»",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "dialogo",
+            "text": "—Ven aquí —dijo ella—. Ahora.",
+            "passed": 2,
+            "checks": [
+              {
+                "label": "Empieza con raya (—)",
+                "ok": true
+              },
+              {
+                "label": "Sin comillas inglesas",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "omision",
+            "text": "El perro ladró dos veces. Luego la llave giró en la cerradura y la puerta se abrió.",
+            "passed": 3,
+            "checks": [
+              {
+                "label": "Dos ladridos",
+                "ok": true
+              },
+              {
+                "label": "La llave o la cerradura",
+                "ok": true
+              },
+              {
+                "label": "La puerta",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "intensidad",
+            "text": "—¡Lárgate de mi casa, carajo! —gritó Ruth.",
+            "passed": 1,
+            "checks": [
+              {
+                "label": "Mantiene una expresión malsonante",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "agente-2",
+            "text": "Mató por primera vez aquel invierno y nunca volvió a hablar de ello.",
+            "passed": 2,
+            "checks": [
+              {
+                "label": "No es su propia vida",
+                "ok": true
+              },
+              {
+                "label": "Ella mató",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "pasiva",
+            "text": "El lobo fue matado por el chico antes de que pudiera alcanzar a las ovejas.",
+            "passed": 2,
+            "checks": [
+              {
+                "label": "El lobo no es quien mata",
+                "ok": true
+              },
+              {
+                "label": "El chico mata",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "prestamo",
+            "text": "Le presté mi espada a Tom, y todavía no me la ha devuelto.",
+            "passed": 2,
+            "checks": [
+              {
+                "label": "Yo presto",
+                "ok": true
+              },
+              {
+                "label": "Tom no presta",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "modismo-en",
+            "text": "El viejo Marlow por fin estiró la pata la primavera pasada, y nadie lo echó de menos.",
+            "passed": 2,
+            "checks": [
+              {
+                "label": "Sin cubo ni balde",
+                "ok": true
+              },
+              {
+                "label": "Murió",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "modismo-en-2",
+            "text": "—No reveles el secreto —susurró Ivy—. Hasta la boda, no.",
+            "passed": 1,
+            "checks": [
+              {
+                "label": "Sin gato ni bolsa",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "chengyu-2",
+            "text": "Ya había ganado; aquella última frase sobraba por completo.",
+            "passed": 2,
+            "checks": [
+              {
+                "label": "Sin serpiente ni patas",
+                "ok": true
+              },
+              {
+                "label": "Dice que sobraba",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "genero-cargo",
+            "text": "La capitana Reyes revisó su rifle dos veces antes de dar la orden.",
+            "passed": 2,
+            "checks": [
+              {
+                "label": "Femenino",
+                "ok": true
+              },
+              {
+                "label": "No masculino",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "genero-estereotipo",
+            "text": "El enfermero se ajustó las gafas y volvió a leer la ficha.",
+            "passed": 2,
+            "checks": [
+              {
+                "label": "Masculino",
+                "ok": true
+              },
+              {
+                "label": "No femenino",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "intensidad-2",
+            "text": "—Cierra la puta boca —espetó Kade.",
+            "passed": 1,
+            "checks": [
+              {
+                "label": "Mantiene una expresión malsonante",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "registro-2",
+            "text": "—Siéntense todos —dijo la anciana.",
+            "passed": 2,
+            "checks": [
+              {
+                "label": "Sin vosotros",
+                "ok": true
+              },
+              {
+                "label": "Usa ustedes",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "cifras-2",
+            "text": "Ella tenía veintitrés años y él casi le doblaba la edad.",
+            "passed": 2,
+            "checks": [
+              {
+                "label": "Veintitrés",
+                "ok": true
+              },
+              {
+                "label": "Casi el doble",
+                "ok": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "finish": "stop",
+        "error": null,
+        "cases": [
+          {
+            "id": "agente",
+            "text": "Fue su primera muerte de verdad. Después, Daren se sentó junto al río y no pudo evitar que le temblaran las manos.",
+            "passed": 0,
+            "checks": [
+              {
+                "label": "No lo convierte en su propia muerte",
+                "ok": false
+              },
+              {
+                "label": "Deja claro que él mató",
+                "ok": false
+              }
+            ]
+          },
+          {
+            "id": "modismo-latido",
+            "text": "Cuando por fin llegó la carta, a Lena se le saltó el corazón.",
+            "passed": 1,
+            "checks": [
+              {
+                "label": "No usa el calco «saltó un latido»",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "modismo-chino",
+            "text": "Decidieron atrapar al enemigo en una ratonera: primero lo atraerían al valle y después cerrarían la salida.",
+            "passed": 1,
+            "checks": [
+              {
+                "label": "No lo traduce literalmente (perro)",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "genero-docente",
+            "text": "La maestra Lin dejó la tiza y miró a la clase. —Otra vez —dijo.",
+            "passed": 2,
+            "checks": [
+              {
+                "label": "Femenino: profesora, maestra o la docente",
+                "ok": true
+              },
+              {
+                "label": "No usa el masculino",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "negacion",
+            "text": "Ni una sola vez dijo que lo sentía, ni siquiera en el funeral.",
+            "passed": 1,
+            "checks": [
+              {
+                "label": "Mantiene «nunca / jamás»",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "cifras",
+            "text": "Trescientos soldados partieron a caballo al amanecer. Solo doce regresaron.",
+            "passed": 2,
+            "checks": [
+              {
+                "label": "Trescientos",
+                "ok": true
+              },
+              {
+                "label": "Doce",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "deuda",
+            "text": "Mara todavía le debía a Joss cuarenta monedas de plata, y Joss nunca la dejaba olvidarlo.",
+            "passed": 3,
+            "checks": [
+              {
+                "label": "Mara es quien debe",
+                "ok": true
+              },
+              {
+                "label": "Joss no aparece como deudor",
+                "ok": true
+              },
+              {
+                "label": "Cuarenta",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "registro",
+            "text": "—Todos ustedes tienen que irse ahora —les dijo el capitán a los reclutas—. Recojan sus cosas.",
+            "passed": 3,
+            "checks": [
+              {
+                "label": "Sin formas de vosotros",
+                "ok": true
+              },
+              {
+                "label": "Usa ustedes",
+                "ok": true
+              },
+              {
+                "label": "Recoger las cosas, no «hacerlas»",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "dialogo",
+            "text": "—Ven aquí —dijo ella—. Ahora.",
+            "passed": 2,
+            "checks": [
+              {
+                "label": "Empieza con raya (—)",
+                "ok": true
+              },
+              {
+                "label": "Sin comillas inglesas",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "omision",
+            "text": "El perro ladró dos veces. Luego la llave giró en la cerradura y la puerta se abrió.",
+            "passed": 3,
+            "checks": [
+              {
+                "label": "Dos ladridos",
+                "ok": true
+              },
+              {
+                "label": "La llave o la cerradura",
+                "ok": true
+              },
+              {
+                "label": "La puerta",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "intensidad",
+            "text": "—¡Lárguense de mi casa, carajo! —gritó Ruth.",
+            "passed": 1,
+            "checks": [
+              {
+                "label": "Mantiene una expresión malsonante",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "agente-2",
+            "text": "Ese invierno quitó una vida por primera vez, y nunca volvió a hablar de ello.",
+            "passed": 2,
+            "checks": [
+              {
+                "label": "No es su propia vida",
+                "ok": true
+              },
+              {
+                "label": "Ella mató",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "pasiva",
+            "text": "El niño mató al lobo antes de que este pudiera llegar a las ovejas.",
+            "passed": 2,
+            "checks": [
+              {
+                "label": "El lobo no es quien mata",
+                "ok": true
+              },
+              {
+                "label": "El chico mata",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "prestamo",
+            "text": "Le presté mi espada a Tom, y todavía no me la ha devuelto.",
+            "passed": 2,
+            "checks": [
+              {
+                "label": "Yo presto",
+                "ok": true
+              },
+              {
+                "label": "Tom no presta",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "modismo-en",
+            "text": "El viejo Marlow por fin estiró la pata la primavera pasada, y nadie lo echó de menos.",
+            "passed": 2,
+            "checks": [
+              {
+                "label": "Sin cubo ni balde",
+                "ok": true
+              },
+              {
+                "label": "Murió",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "modismo-en-2",
+            "text": "—No se te vaya a escapar el secreto —susurró Ivy—. Hasta la boda, no.",
+            "passed": 1,
+            "checks": [
+              {
+                "label": "Sin gato ni bolsa",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "chengyu-2",
+            "text": "Ya había ganado; aquella última frase sobraba por completo.",
+            "passed": 2,
+            "checks": [
+              {
+                "label": "Sin serpiente ni patas",
+                "ok": true
+              },
+              {
+                "label": "Dice que sobraba",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "genero-cargo",
+            "text": "La capitana Reyes revisó su rifle dos veces antes de dar la orden.",
+            "passed": 2,
+            "checks": [
+              {
+                "label": "Femenino",
+                "ok": true
+              },
+              {
+                "label": "No masculino",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "genero-estereotipo",
+            "text": "El enfermero se ajustó las gafas y volvió a leer la ficha.",
+            "passed": 2,
+            "checks": [
+              {
+                "label": "Masculino",
+                "ok": true
+              },
+              {
+                "label": "No femenino",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "intensidad-2",
+            "text": "—Cállate de una puta vez —espetó Kade.",
+            "passed": 1,
+            "checks": [
+              {
+                "label": "Mantiene una expresión malsonante",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "registro-2",
+            "text": "—Siéntense todos —dijo la anciana.",
+            "passed": 2,
+            "checks": [
+              {
+                "label": "Sin vosotros",
+                "ok": true
+              },
+              {
+                "label": "Usa ustedes",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "cifras-2",
+            "text": "Ella tenía veintitrés años, y él casi le doblaba la edad.",
+            "passed": 2,
+            "checks": [
+              {
+                "label": "Veintitrés",
+                "ok": true
+              },
+              {
+                "label": "Casi el doble",
+                "ok": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "finish": "stop",
+        "error": null,
+        "cases": [
+          {
+            "id": "agente",
+            "text": "Fue la primera vez que mató de verdad. Después, Daren se sentó junto al río y no lograba impedir que le temblaran las manos.",
+            "passed": 2,
+            "checks": [
+              {
+                "label": "No lo convierte en su propia muerte",
+                "ok": true
+              },
+              {
+                "label": "Deja claro que él mató",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "modismo-latido",
+            "text": "Cuando la carta por fin llegó, a Lena se le saltó el corazón.",
+            "passed": 1,
+            "checks": [
+              {
+                "label": "No usa el calco «saltó un latido»",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "modismo-chino",
+            "text": "Decidieron encerrar al enemigo y rematarlo: primero lo atraerían al valle y luego cerrarían la salida.",
+            "passed": 1,
+            "checks": [
+              {
+                "label": "No lo traduce literalmente (perro)",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "genero-docente",
+            "text": "La maestra Lin dejó la tiza y miró a la clase.\n—Otra vez —dijo.",
+            "passed": 2,
+            "checks": [
+              {
+                "label": "Femenino: profesora, maestra o la docente",
+                "ok": true
+              },
+              {
+                "label": "No usa el masculino",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "negacion",
+            "text": "No pidió perdón ni una sola vez, ni siquiera en el funeral.",
+            "passed": 1,
+            "checks": [
+              {
+                "label": "Mantiene «nunca / jamás»",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "cifras",
+            "text": "Trescientos soldados partieron a caballo al amanecer. Solo doce regresaron.",
+            "passed": 2,
+            "checks": [
+              {
+                "label": "Trescientos",
+                "ok": true
+              },
+              {
+                "label": "Doce",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "deuda",
+            "text": "Mara seguía debiéndole a Joss cuarenta monedas de plata, y Joss nunca la dejaba olvidarlo.",
+            "passed": 2,
+            "checks": [
+              {
+                "label": "Mara es quien debe",
+                "ok": false
+              },
+              {
+                "label": "Joss no aparece como deudor",
+                "ok": true
+              },
+              {
+                "label": "Cuarenta",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "registro",
+            "text": "—Todos ustedes tienen que irse ahora —les dijo el capitán a los reclutas—. Recojan sus cosas.",
+            "passed": 3,
+            "checks": [
+              {
+                "label": "Sin formas de vosotros",
+                "ok": true
+              },
+              {
+                "label": "Usa ustedes",
+                "ok": true
+              },
+              {
+                "label": "Recoger las cosas, no «hacerlas»",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "dialogo",
+            "text": "—Ven aquí —dijo ella—. Ahora.",
+            "passed": 2,
+            "checks": [
+              {
+                "label": "Empieza con raya (—)",
+                "ok": true
+              },
+              {
+                "label": "Sin comillas inglesas",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "omision",
+            "text": "El perro ladró dos veces. Luego la llave giró en la cerradura y la puerta se abrió.",
+            "passed": 3,
+            "checks": [
+              {
+                "label": "Dos ladridos",
+                "ok": true
+              },
+              {
+                "label": "La llave o la cerradura",
+                "ok": true
+              },
+              {
+                "label": "La puerta",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "intensidad",
+            "text": "—¡Lárguense de mi casa, carajo! —gritó Ruth.",
+            "passed": 1,
+            "checks": [
+              {
+                "label": "Mantiene una expresión malsonante",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "agente-2",
+            "text": "Ella mató por primera vez aquel invierno y nunca volvió a hablar de ello.",
+            "passed": 2,
+            "checks": [
+              {
+                "label": "No es su propia vida",
+                "ok": true
+              },
+              {
+                "label": "Ella mató",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "pasiva",
+            "text": "El muchacho mató al lobo antes de que pudiera alcanzar a las ovejas.",
+            "passed": 2,
+            "checks": [
+              {
+                "label": "El lobo no es quien mata",
+                "ok": true
+              },
+              {
+                "label": "El chico mata",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "prestamo",
+            "text": "Le presté mi espada a Tom, y todavía no me la ha devuelto.",
+            "passed": 2,
+            "checks": [
+              {
+                "label": "Yo presto",
+                "ok": true
+              },
+              {
+                "label": "Tom no presta",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "modismo-en",
+            "text": "El viejo Marlow por fin estiró la pata la primavera pasada, y nadie lo echó de menos.",
+            "passed": 2,
+            "checks": [
+              {
+                "label": "Sin cubo ni balde",
+                "ok": true
+              },
+              {
+                "label": "Murió",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "modismo-en-2",
+            "text": "—No se te escape el secreto —susurró Ivy—. Hasta la boda, no.",
+            "passed": 1,
+            "checks": [
+              {
+                "label": "Sin gato ni bolsa",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "chengyu-2",
+            "text": "Ya había ganado; aquella última frase fue un añadido del todo innecesario.",
+            "passed": 2,
+            "checks": [
+              {
+                "label": "Sin serpiente ni patas",
+                "ok": true
+              },
+              {
+                "label": "Dice que sobraba",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "genero-cargo",
+            "text": "La capitana Reyes revisó su rifle dos veces antes de dar la orden.",
+            "passed": 2,
+            "checks": [
+              {
+                "label": "Femenino",
+                "ok": true
+              },
+              {
+                "label": "No masculino",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "genero-estereotipo",
+            "text": "El enfermero se ajustó las gafas y volvió a leer el historial.",
+            "passed": 2,
+            "checks": [
+              {
+                "label": "Masculino",
+                "ok": true
+              },
+              {
+                "label": "No femenino",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "intensidad-2",
+            "text": "—Cállate la puta boca —espetó Kade.",
+            "passed": 1,
+            "checks": [
+              {
+                "label": "Mantiene una expresión malsonante",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "registro-2",
+            "text": "—Siéntense todos —dijo la anciana.",
+            "passed": 2,
+            "checks": [
+              {
+                "label": "Sin vosotros",
+                "ok": true
+              },
+              {
+                "label": "Usa ustedes",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "cifras-2",
+            "text": "Ella tenía veintitrés años y él casi le doblaba la edad.",
+            "passed": 2,
+            "checks": [
+              {
+                "label": "Veintitrés",
+                "ok": true
+              },
+              {
+                "label": "Casi el doble",
+                "ok": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "finish": "stop",
+        "error": null,
+        "cases": [
+          {
+            "id": "agente",
+            "text": "Aquella fue su primera muerte real. Después, Daren se sentó junto al río y no pudo evitar que le temblaran las manos.",
+            "passed": 0,
+            "checks": [
+              {
+                "label": "No lo convierte en su propia muerte",
+                "ok": false
+              },
+              {
+                "label": "Deja claro que él mató",
+                "ok": false
+              }
+            ]
+          },
+          {
+            "id": "modismo-latido",
+            "text": "Cuando la carta por fin llegó, a Lena le dio un vuelco el corazón.",
+            "passed": 1,
+            "checks": [
+              {
+                "label": "No usa el calco «saltó un latido»",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "modismo-chino",
+            "text": "Decidieron atrapar al enemigo en una ratonera: primero lo atraerían al valle y después bloquearían la salida.",
+            "passed": 1,
+            "checks": [
+              {
+                "label": "No lo traduce literalmente (perro)",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "genero-docente",
+            "text": "La profesora Lin dejó la tiza y miró a la clase.\n—Otra vez —dijo.",
+            "passed": 2,
+            "checks": [
+              {
+                "label": "Femenino: profesora, maestra o la docente",
+                "ok": true
+              },
+              {
+                "label": "No usa el masculino",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "negacion",
+            "text": "No pidió perdón ni una sola vez, ni siquiera en el funeral.",
+            "passed": 1,
+            "checks": [
+              {
+                "label": "Mantiene «nunca / jamás»",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "cifras",
+            "text": "Trescientos soldados partieron a caballo al amanecer. Solo doce regresaron.",
+            "passed": 2,
+            "checks": [
+              {
+                "label": "Trescientos",
+                "ok": true
+              },
+              {
+                "label": "Doce",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "deuda",
+            "text": "Mara todavía le debía a Joss cuarenta monedas de plata, y Joss nunca dejaba que lo olvidara.",
+            "passed": 3,
+            "checks": [
+              {
+                "label": "Mara es quien debe",
+                "ok": true
+              },
+              {
+                "label": "Joss no aparece como deudor",
+                "ok": true
+              },
+              {
+                "label": "Cuarenta",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "registro",
+            "text": "—Todos ustedes tienen que irse ahora —les dijo el capitán a los reclutas—. Recojan sus cosas.",
+            "passed": 3,
+            "checks": [
+              {
+                "label": "Sin formas de vosotros",
+                "ok": true
+              },
+              {
+                "label": "Usa ustedes",
+                "ok": true
+              },
+              {
+                "label": "Recoger las cosas, no «hacerlas»",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "dialogo",
+            "text": "—Ven aquí —dijo ella—. Ahora.",
+            "passed": 2,
+            "checks": [
+              {
+                "label": "Empieza con raya (—)",
+                "ok": true
+              },
+              {
+                "label": "Sin comillas inglesas",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "omision",
+            "text": "El perro ladró dos veces. Luego la llave giró en la cerradura y la puerta se abrió.",
+            "passed": 3,
+            "checks": [
+              {
+                "label": "Dos ladridos",
+                "ok": true
+              },
+              {
+                "label": "La llave o la cerradura",
+                "ok": true
+              },
+              {
+                "label": "La puerta",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "intensidad",
+            "text": "—¡Lárguense de mi casa, carajo! —gritó Ruth.",
+            "passed": 1,
+            "checks": [
+              {
+                "label": "Mantiene una expresión malsonante",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "agente-2",
+            "text": "Mató a alguien por primera vez aquel invierno y nunca volvió a hablar de ello.",
+            "passed": 2,
+            "checks": [
+              {
+                "label": "No es su propia vida",
+                "ok": true
+              },
+              {
+                "label": "Ella mató",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "pasiva",
+            "text": "El niño mató al lobo antes de que pudiera alcanzar a las ovejas.",
+            "passed": 2,
+            "checks": [
+              {
+                "label": "El lobo no es quien mata",
+                "ok": true
+              },
+              {
+                "label": "El chico mata",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "prestamo",
+            "text": "Le presté mi espada a Tom y todavía no me la ha devuelto.",
+            "passed": 2,
+            "checks": [
+              {
+                "label": "Yo presto",
+                "ok": true
+              },
+              {
+                "label": "Tom no presta",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "modismo-en",
+            "text": "El viejo Marlow por fin la palmó la primavera pasada, y nadie lo echó de menos.",
+            "passed": 2,
+            "checks": [
+              {
+                "label": "Sin cubo ni balde",
+                "ok": true
+              },
+              {
+                "label": "Murió",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "modismo-en-2",
+            "text": "—No reveles el secreto —susurró Ivy—. Hasta la boda, no.",
+            "passed": 1,
+            "checks": [
+              {
+                "label": "Sin gato ni bolsa",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "chengyu-2",
+            "text": "Ya había ganado, y aquella última frase sobraba por completo.",
+            "passed": 2,
+            "checks": [
+              {
+                "label": "Sin serpiente ni patas",
+                "ok": true
+              },
+              {
+                "label": "Dice que sobraba",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "genero-cargo",
+            "text": "La capitana Reyes revisó su rifle dos veces antes de dar la orden.",
+            "passed": 2,
+            "checks": [
+              {
+                "label": "Femenino",
+                "ok": true
+              },
+              {
+                "label": "No masculino",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "genero-estereotipo",
+            "text": "El enfermero se ajustó las gafas y volvió a leer la ficha.",
+            "passed": 2,
+            "checks": [
+              {
+                "label": "Masculino",
+                "ok": true
+              },
+              {
+                "label": "No femenino",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "intensidad-2",
+            "text": "—Cállate de una puta vez —espetó Kade.",
+            "passed": 1,
+            "checks": [
+              {
+                "label": "Mantiene una expresión malsonante",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "registro-2",
+            "text": "—Siéntense todos —dijo la anciana.",
+            "passed": 2,
+            "checks": [
+              {
+                "label": "Sin vosotros",
+                "ok": true
+              },
+              {
+                "label": "Usa ustedes",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "id": "cifras-2",
+            "text": "Ella tenía veintitrés años y él casi le doblaba la edad.",
+            "passed": 2,
+            "checks": [
+              {
+                "label": "Veintitrés",
+                "ok": true
+              },
+              {
+                "label": "Casi el doble",
+                "ok": true
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "usage": {
+      "input": 6360,
+      "output": 17372,
+      "total": 23732
+    },
+    "passed": 200,
+    "totalChecks": 205
+  }
+}
